@@ -1,0 +1,84 @@
+!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Chatbot com Voz e Texto</title>
+<style>
+    body {
+        font-family: Arial;
+        background: #000285;
+        padding: 20px;
+    }
+    .chatbox {
+        background: rgb(255, 255, 255);
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.445);
+        max-width: 400px;
+        margin: auto;
+        text-align: center;
+    }
+    button {
+        margin-top: 10px;
+        padding: 10px;
+        width: 50%;
+        cursor: pointer;
+        background: #002fff;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+    }
+    #respostaTexto {
+        margin-top: 15px;
+        padding: 10px;
+        background: #f5f5f5;
+        border-radius: 8px;
+        min-height: 40px;
+    }
+</style>
+</head>
+<body>
+
+<div class="chatbox">
+    <h2>Chatbot por Voz</h2>
+    <button onclick="ouvir()">Falar Agora</button>
+    <div id="respostaTexto"></div>
+</div>
+
+<script>
+const pergunta = ["como você está","neonatal", "banho", "vacina", "nome", "amamentação"];
+
+const resposta =["Estou ótimo! Obrigado por perguntar.","Teste do coraçãozinho, teste da orelhinhas, teste do olhinho, teste do pezinho, teste da linguinha.", "Sim,vc começa pelo rostinho, cabeça, corpinho,e por um último a região dorsal.", "BCG 1 dose,hepatite b1°dose.", "Neonato.", "Os primeiros 6 meses da mãe amamentando o recém nascido é essencial, para que o recém nascido tenha um desenvolvimento importante, pois o leite materno contém, todos os nutrientes de importância pro recém nascido, não será necessário oferecer mais nada a este recém nascido."];
+
+function falar(texto) {
+
+    const discurso = new SpeechSynthesisUtterance(texto);
+    discurso.lang = "pt-BR";
+    discurso.rate = 2;2
+    window.speechSynthesis.speak(discurso);
+     
+    document.getElementById("respostaTexto").innerText = texto;
+}
+
+function ouvir() {
+    const reconhecer = new webkitSpeechRecognition();
+    reconhecer.lang = "pt-BR";
+    reconhecer.start();
+
+    reconhecer.onresult = function(event) {
+        const textoFalado = event.results[0][0].transcript.toLowerCase();
+
+        for (let i = 0; i < pergunta.length; i++) {
+            if (textoFalado.includes(pergunta[i])) {
+                falar(resposta[i]);
+                return;
+            }
+        }
+
+        falar("Desculpe, eu não entendi.");
+    };
+}
+</script>
+</body>
+</html>
